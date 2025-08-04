@@ -1,0 +1,46 @@
+{
+  "type": "Compass Connections",
+  "version": {
+    "$numberInt": "1"
+  },
+  "connections": [
+    {
+      "id": "c08c8c94-3901-4a05-8c27-627ad9e68178",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1754285034308"
+        }
+      },
+      "favorite": {
+        "name": "lab20",
+        "color": "color3"
+      },
+      "savedConnectionType": "recent",
+      "connectionOptions": {
+        "connectionString": "mongodb://localhost:27017/",
+        "oidc": {
+          "serializedState": "eyJvaWRjUGx1Z2luU3RhdGVWZXJzaW9uIjoxLCJzdGF0ZSI6W119"
+        }
+      }
+    },
+    {
+      "id": "c6c70579-d3f6-4aef-bccc-1568594636df",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1754275076355"
+        }
+      },
+      "favorite": {
+        "name": "wetube-studio",
+        "color": "color1"
+      },
+      "savedConnectionType": "recent",
+      "connectionOptions": {
+        "connectionString": "mongodb://localhost:27017/",
+        "oidc": {
+          "serializedState": "eyJvaWRjUGx1Z2luU3RhdGVWZXJzaW9uIjoxLCJzdGF0ZSI6W119"
+        }
+      }
+    }
+  ]
+}

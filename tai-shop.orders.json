@@ -1,0 +1,39 @@
+[{
+  "_id": {
+    "$oid": "68904555b93a1b10ed473ebd"
+  },
+  "orderId": "ORD001"
+},
+{
+  "_id": {
+    "$oid": "689046a2b93a1b10ed473ebe"
+  },
+  "orderId": "ORD001",
+  "customerName": "John Doe",
+  "orderDate": {
+    "$date": "2025-08-01T00:00:00.000Z"
+  },
+  "totalAmount": 1498
+},
+{
+  "_id": {
+    "$oid": "689046a2b93a1b10ed473ebf"
+  },
+  "orderId": "ORD002",
+  "customerName": "Alice",
+  "orderDate": {
+    "$date": "2025-08-02T00:00:00.000Z"
+  },
+  "totalAmount": 399
+},
+{
+  "_id": {
+    "$oid": "689046a2b93a1b10ed473ec0"
+  },
+  "orderId": "ORD003",
+  "customerName": "Rian",
+  "orderDate": {
+    "$date": "2025-08-02T00:00:00.000Z"
+  },
+  "totalAmount": 399
+}]

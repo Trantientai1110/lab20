@@ -1,0 +1,24 @@
+[{
+  "_id": {
+    "$oid": "68904516b93a1b10ed473eba"
+  },
+  "name": "iphone 15",
+  "price": 999,
+  "category": "Electronics"
+},
+{
+  "_id": {
+    "$oid": "68904516b93a1b10ed473ebb"
+  },
+  "name": "samsung Galaxy S24",
+  "price": 899,
+  "category": "Electronics"
+},
+{
+  "_id": {
+    "$oid": "68904516b93a1b10ed473ebc"
+  },
+  "name": "Sony Wh-1000XM5",
+  "price": 399,
+  "category": "Accessories"
+}]

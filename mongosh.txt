@@ -1,0 +1,196 @@
+
+bai 1:
+db.products.insertMany([
+  {name: "iphone 15", price: 999, category: "Electronics"},
+  {name: "samsung Galaxy S24", price: 899, category: "Electronics"},
+  {name: "Sony Wh-1000XM5", price: 399, category: "Accessories"}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('68904516b93a1b10ed473eba'),
+    '1': ObjectId('68904516b93a1b10ed473ebb'),
+    '2': ObjectId('68904516b93a1b10ed473ebc')
+  }
+}
+
+bai 2:
+db.orders.insertMany([
+  {
+    orderId: "ORD001",
+    customerName: "John Doe",
+    orderDate: ISODate("2025-08-01"),
+    totalAmount: 1498
+  },
+  {
+    orderId: "ORD002",
+    customerName: "Alice",
+    orderDate: ISODate("2025-08-02"),
+    totalAmount: 399
+  },
+  {
+    orderId: "ORD003",
+    customerName: "Rian",
+    orderDate: ISODate("2025-08-02"),
+    totalAmount: 399
+  }
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689046a2b93a1b10ed473ebe'),
+    '1': ObjectId('689046a2b93a1b10ed473ebf'),
+    '2': ObjectId('689046a2b93a1b10ed473ec0')
+  }
+}
+
+bai 3:
+db.users.insertMany([
+   { name: "Alice", email: "alice@example.com", age: 30 },
+   { name: "Bod", email: "bod@example.com", age: 20 },
+   { name: "Charlie", email: "charlie@example.com", age: 32 },
+   { name: "Devid", email: "devid21@example.com", age: 35 },
+   { name: "Eve", email: "alice@example.com", age: 30 },
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('68904776b93a1b10ed473ec1'),
+    '1': ObjectId('68904776b93a1b10ed473ec2'),
+    '2': ObjectId('68904776b93a1b10ed473ec3'),
+    '3': ObjectId('68904776b93a1b10ed473ec4'),
+    '4': ObjectId('68904776b93a1b10ed473ec5')
+  }
+}
+
+bai4:
+db.users.find(
+  {age: {$gt: 25}},
+  {_id: 0, name: 1, email: 1}
+);
+{
+  name: 'Alice',
+  email: 'alice@example.com'
+}
+{
+  name: 'Charlie',
+  email: 'charlie@example.com'
+}
+{
+  name: 'Devid',
+  email: 'devid21@example.com'
+}
+{
+  name: 'Eve',
+  email: 'alice@example.com'
+}
+
+bai 5:
+db.users.updateOne(
+  {name: "Alice"},
+  {$set: {age: 31}}
+);
+
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.users.find(
+  {name:"Alice"}
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+db.users.find(
+  {name:"Alice"}
+);
+
+{
+  _id: ObjectId('68904776b93a1b10ed473ec1'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 31
+}
+
+bai 6:
+db.users.deleteMany({age:{$lt: 20} });
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+
+bai 7:
+db.users.find().sort({ age: -1}).limit(3);
+{
+  _id: ObjectId('68904776b93a1b10ed473ec4'),
+  name: 'Devid',
+  email: 'devid21@example.com',
+  age: 35
+}
+
+{
+  _id: ObjectId('68904776b93a1b10ed473ec3'),
+  name: 'Charlie',
+  email: 'charlie@example.com',
+  age: 32
+}
+
+{
+  _id: ObjectId('68904776b93a1b10ed473ec1'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 31
+}
+bai 8: 
+db.users.find(
+  {},
+  {_id: 0, name: 1, age: 1}
+).sort ({age: -1}).limit(3);
+
+{
+  name: 'Devid',
+  age: 35
+}
+{
+  name: 'Charlie',
+  age: 32
+}
+{
+  name: 'Alice',
+  age: 31
+}
+
+
+{
+  name: 'Alice',
+  age: 31
+}
+bai 9:
+db.users.aggregate([
+  {
+    $group: {
+      _id:"$age",
+      totalUsers: {$sum: 1}
+    }
+  }
+]);
+bai 10:
+db.users.aggregate([
+  {
+    $match: { age: { $gte: 25 } }
+  },
+  {
+    $group: {
+      _id: null,
+      averageAge: { $avg: "$age" }
+    }
+  }
+]);
